@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scorevision-base-miner"
+version = "0.1.0"
+description = "Base miner FastAPI service that downloads, decrypts and processes video challenges."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "ScoreVision"}]
+
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.29.0",
+  "httpx>=0.27.0",
+  "tenacity>=8.2.3",
+  "cryptography>=43.0.0",
+  "opencv-python-headless>=4.10.0.84",
+  "numpy>=1.26.0",
+  "pydantic>=2.7.0",
+  "aiofiles>=23.2.1",
+  "supervision>=0.22.0",
+  "ultralytics>=8.2.0; python_version >= '3.11'",
+  "fiber[full] @ git+https://github.com/rayonlabs/fiber.git@2.5.0#egg=fiber",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+]
+
+[tool.uv]
+index-url = "https://pypi.org/simple"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+

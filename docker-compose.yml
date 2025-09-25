@@ -1,0 +1,27 @@
+services:
+  base_miner:
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-Dockerfile}
+    image: scorevision/base-miner:dev
+    shm_size: '90gb'  
+    environment:
+      - LOG_LEVEL=INFO
+    ports:
+      - "8102:8102"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['5']
+              capabilities: [gpu]  
+    restart: always
+
+volumes:
+  base_miner_data: {}
